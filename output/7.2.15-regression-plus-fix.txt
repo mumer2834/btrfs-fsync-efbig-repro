@@ -1,0 +1,13 @@
+btrfs module built from 7.2.15 with 4ef2c403d24c and the fix applied
+
+$ cat /sys/module/btrfs/taint
+OE
+$ NS="8000 15000 18000 25000 31000 34000" python3 -I btrfs_fsync_efbig_repro.py $(which mkfs.btrfs)
+kernel 7.2.15+kali-amd64
+stale extent maps   commits during fsync   fsync time
+             8000                      0        1.1 ms
+            15000                      0        2.2 ms
+            18000                      0        1.5 ms
+            25000                      0        2.4 ms
+            31000                      0        2.2 ms
+            34000                      0        2.9 ms
